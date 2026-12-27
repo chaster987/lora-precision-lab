@@ -1,0 +1,172 @@
+{
+  "base": "krea2_turbo_int8_convrot.safetensors",
+  "adapters": {
+    "Lumen": {
+      "name": "Krea2_Lumen.safetensors",
+      "gain": 0.7,
+      "pairs": 256,
+      "rank": 32,
+      "sha256": "be4a945c47ce893cee60de3d9f60a23901d848e02ec4bd02923e5b531e40ecd1"
+    },
+    "Meion": {
+      "name": "meion_krea2_style_v7.0_c1-st4000.safetensors",
+      "gain": 0.48,
+      "pairs": 264,
+      "rank": 64,
+      "sha256": "76bda49c9d55e4a5a13c0aa40010a28286121d37bb3a04e7fce23c3eb8fb5c1e"
+    },
+    "Retro Anime": {
+      "name": "retroanime.safetensors",
+      "gain": 0.28,
+      "pairs": 264,
+      "rank": 32,
+      "sha256": "ca42107783d9e517c5d62cb9a9db9ab2ba4887d90e9dad97a9d1a7fe6ff14c56"
+    },
+    "Flat Illustration": {
+      "name": "Krea2FlatIllustrationV1.safetensors",
+      "gain": 0.18,
+      "pairs": 256,
+      "rank": 16,
+      "sha256": "738a0515095ca795bef213ac7ead2a60035b3d20c13177dc63638ddb907ece06"
+    }
+  },
+  "prompts": {
+    "cafe_base": "A hand drawn anime still life in a cozy sunlit cafe. A red teapot on the left, a blue cup on the right, a yellow lemon in the foreground, a green plant near the window. A small cat sleeps on a wooden chair in the background. A round white plate rests on the table. Warm morning light, delicate linework, no lettering.",
+    "harbor_base": "An anime illustration of an adult woman at a seaside harbor. She wears a yellow raincoat and a red hat. She is holding a black umbrella over her head. A white boat with a blue sail floats in the distance. She has long brown hair and open eyes, looking at the viewer. Clear summer sky, soft sunlight, delicate linework, no text.",
+    "alpine_base": "Wide anime landscape of a snowy mountain village. A red train crosses a stone bridge in the middle distance. A cottage with a blue roof stands on the left. A yellow car is parked on the right. A green tree in the foreground, a white rabbit sits in the snow. A tall tower rises in the background. Soft morning light, delicate linework, no letters."
+  },
+  "seeds": [
+    3721,
+    6419,
+    2753,
+    8209,
+    4931,
+    9103
+  ],
+  "extension_sha256": "19aa4b5d6de99930b97d731c770d02a73dece96c5080999b6759eb3691767f52",
+  "studio_sha256": {
+    "modules.py": "a9e10a44abd478b3888fd7fb2d1832b2a6d34c66304f09865d18d86216f6e4b1",
+    "adapter.py": "30850c879869e16869287281452ccb4ebba9af6653f1c969627b225bcee601f5",
+    "triton_kernels.py": "d70d4a6a31eb407e9b7796a679a69fa3b39c17e83a47d624a3d86ffd6b93237d",
+    "krea2_model.py": "192d7358a945515f20478fcac2b316f03adc92eff45c410f7c09ac112843250a",
+    "loader.py": "4ccbf5c3385144ae33658861926f78faa37248ad05ecf30c41f4be76b0fc410d"
+  },
+  "torch": "2.16.0+xpu",
+  "device": "Intel(R) Arc(TM) B390 GPU",
+  "generation": {
+    "size": [
+      1024,
+      768
+    ],
+    "steps": 6,
+    "shift": 1.15,
+    "cfg": "single positive prediction",
+    "positions": 96,
+    "expected_resident": 5
+  },
+  "cases": [
+    {
+      "scene": "cafe",
+      "seed": 3721,
+      "order": [
+        "bf16",
+        "weight",
+        "int8",
+        "adaptive",
+        "prior",
+        "repeat"
+      ]
+    },
+    {
+      "scene": "harbor",
+      "seed": 2753,
+      "order": [
+        "weight",
+        "adaptive",
+        "bf16",
+        "repeat",
+        "int8",
+        "prior"
+      ]
+    },
+    {
+      "scene": "alpine",
+      "seed": 4931,
+      "order": [
+        "adaptive",
+        "repeat",
+        "weight",
+        "prior",
+        "bf16",
+        "int8"
+      ]
+    },
+    {
+      "scene": "cafe",
+      "seed": 6419,
+      "order": [
+        "repeat",
+        "prior",
+        "adaptive",
+        "int8",
+        "weight",
+        "bf16"
+      ]
+    },
+    {
+      "scene": "harbor",
+      "seed": 8209,
+      "order": [
+        "prior",
+        "int8",
+        "repeat",
+        "bf16",
+        "adaptive",
+        "weight"
+      ]
+    },
+    {
+      "scene": "alpine",
+      "seed": 9103,
+      "order": [
+        "int8",
+        "bf16",
+        "prior",
+        "weight",
+        "repeat",
+        "adaptive"
+      ]
+    }
+  ],
+  "system": "Windows, 32 GB UMA, Studio 05, Krea 2 Turbo INT8 ConvRot",
+  "warmup": [
+    {
+      "scene": "cafe",
+      "arm": "adaptive",
+      "ms": 9980.701199994655
+    },
+    {
+      "scene": "cafe",
+      "arm": "int8",
+      "ms": 5643.754799995804
+    },
+    {
+      "scene": "harbor",
+      "arm": "adaptive",
+      "ms": 4801.834800004144
+    },
+    {
+      "scene": "harbor",
+      "arm": "int8",
+      "ms": 4436.57649999659
+    }
+  ],
+  "semantic": {
+    "model": "google/embeddinggemma-2",
+    "dimensions": 768,
+    "dtype": "bfloat16",
+    "torch": "2.14.0+xpu",
+    "transformers": "5.19.0",
+    "sentence_transformers": "6.1.0"
+  }
+}
