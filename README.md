@@ -2,7 +2,7 @@
 
 **Which LoRA projections can run in INT8 after the first denoising step?**
 
-[中文](docs/zh.md) · [Method](docs/method.md) · [Six image pairs](docs/pairs.md) · [Earlier studies](docs/earlier.md) · [Intel XPU backend](https://github.com/chaster987/xpu-fast-ops#convrot-online-lora-on-intel-xpu)
+[中文](docs/zh.md) · [Method](docs/method.md) · [Six image pairs](docs/pairs.md) · [Earlier studies](docs/earlier.md) · [Intel XPU backend](https://github.com/chaster987/xpu-fast-ops#convrot-online-lora--lokr-on-intel-xpu) · [Windows setup](https://github.com/chaster987/xpu-fast-ops#quick-start)
 
 We measured four simultaneous LoRAs on Krea 2 Turbo 12B. Using 96 image tokens from step one, a simple rule chose 56 of 112 projection groups for INT8. It recovered **12.5 of the 14 lowest-error groups** on average per projection family over the next five steps. A weight-only rule recovered 8.5. A prior calibration with the same adapters recovered **13.58**.
 

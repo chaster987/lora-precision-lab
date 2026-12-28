@@ -47,4 +47,6 @@ Intel Arc B390 核显，Krea 2 Turbo 12B INT8 ConvRot，1024 × 768，Euler 六�
 
 三条提示词各两个种子，六组中有五组的全图两项指标比其他三种切换方案更接近 BF16。框内平均 SSIM 略逊于降维全切 INT8。分块、写回和相关性只测了每个场景的首个种子。所有结论都限于这一套适配器和强度。
 
-**复现范围**　公开仓支持独立重算统计、核验选层、运行合成实验与复算六对图像。原始 GPU 运行使用 Studio 05、模型和四个 LoRA，完整出图还需要这些外部条件。[xpu-fast-ops](https://github.com/chaster987/xpu-fast-ops#convrot-online-lora-on-intel-xpu) 提供相关的 Intel 算子和推理实现。两个仓库都没有随附模型权重。
+**复现范围**　公开仓支持独立重算统计、核验选层、运行合成实验与复算六对图像。原始 GPU 运行使用 Studio 05、模型和四个 LoRA，完整出图还需要这些外部条件。[xpu-fast-ops](https://github.com/chaster987/xpu-fast-ops#convrot-online-lora--lokr-on-intel-xpu) 提供相关的 Intel 算子和推理实现。两个仓库都没有随附模型权重。
+
+[Windows 中文快速上手](https://github.com/chaster987/xpu-fast-ops/blob/main/docs/zh.md) · [MOSS LoKr 训练与推理](https://github.com/chaster987/xpu-fast-ops/blob/main/docs/convrot_lokr.md)
